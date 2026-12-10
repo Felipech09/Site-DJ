@@ -116,6 +116,9 @@
       <div class="wrap">
         <h2>Avaliações</h2>
 
+        <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Avaliações de clientes">
+          <div class="track" id="track" tabindex="0">
+
         <div class="review">
           <p>“Contratei pro meu aniversário e me surpreendi com o que ele conseguiu fazer em 3h, tocou todos os estilos
             musicais que eu pedi e soube colocar meus convidados pra ficar pulando por um bom tempo.”</p>
@@ -164,6 +167,18 @@
           </footer>
         </div>
 
+          </div>
+          <div class="ctrl">
+            <button type="button" class="nav" id="prev" aria-label="Avaliação anterior">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <div class="dots" id="dots"></div>
+            <button type="button" class="nav" id="next" aria-label="Próxima avaliação">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
       </div>
     </section>
   </main>
@@ -204,6 +219,53 @@
     flip.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {e.preventDefault(); virar();}
     });
+
+    var track = document.getElementById("track");
+    var slides = Array.prototype.slice.call(track.querySelectorAll(".review"));
+    var dotsBox = document.getElementById("dots");
+    var prev = document.getElementById("prev");
+    var next = document.getElementById("next");
+    var dots = slides.map(function (_, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Ir para a avaliação " + (i + 1));
+      b.addEventListener("click", function () { irPara(i); });
+      dotsBox.appendChild(b);
+      return b;
+    });
+    slides.forEach(function (s, i) {
+      s.setAttribute("role", "group");
+      s.setAttribute("aria-roledescription", "slide");
+      s.setAttribute("aria-label", (i + 1) + " de " + slides.length);
+    });
+    function atual() {
+      var melhor = 0, menor = Infinity;
+      slides.forEach(function (s, i) {
+        var d = Math.abs(s.offsetLeft - track.scrollLeft);
+        if (d < menor) { menor = d; melhor = i; }
+      });
+      return melhor;
+    }
+    function irPara(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: slides[i].offsetLeft, behavior: "smooth" });
+    }
+    function atualizar() {
+      var i = atual();
+      dots.forEach(function (d, n) {
+        if (n === i) d.setAttribute("aria-current", "true");
+        else d.removeAttribute("aria-current");
+      });
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+    }
+    prev.addEventListener("click", function () { irPara(atual() - 1); });
+    next.addEventListener("click", function () { irPara(atual() + 1); });
+    track.addEventListener("scroll", function () {
+      window.requestAnimationFrame(atualizar);
+    }, { passive: true });
+    window.addEventListener("resize", atualizar);
+    atualizar();
   </script>
 </body>
 </html>
