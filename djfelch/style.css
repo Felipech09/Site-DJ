@@ -49,12 +49,10 @@ h2{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.1;m
 .gear li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--yellow);flex:none}
 
 /* Avaliações */
-.review{background:var(--white);border-radius:16px;padding:20px;margin-top:12px}
-.review p{font-size:1.02rem}
-.review footer{margin-top:14px;font-weight:600;font-size:.92rem}
-.review footer ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.review footer li{background:var(--gray-light);border-radius:10px;padding:9px 12px;text-align:center;overflow-wrap:anywhere}
-.review footer li:first-child{grid-column:1/-1}
+.review .nota{align-self:flex-start;background:var(--yellow);border-radius:999px;padding:4px 12px;font-weight:700;font-size:.9rem;margin-bottom:12px}
+.review footer{display:flex;flex-direction:column;gap:2px}
+.review footer strong{font-size:.98rem}
+.review footer span{font-size:.85rem;font-weight:500;opacity:.7}
 
 /* Contato */
 .contact{background:var(--yellow);text-align:center;padding-top:56px}
